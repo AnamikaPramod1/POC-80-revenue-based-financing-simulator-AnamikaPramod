@@ -11,6 +11,8 @@ import ExportPanel from "@/components/ExportPanel";
 import WhyThisMatters from "@/components/WhyThisMatters";
 import WhoControlsRail from "@/components/WhoControlsRail";
 
+import { useCountUp } from "@/lib/useCountUp";
+
 export default function Home() {
   const [revenue, setRevenue] = useState(50000);
 
@@ -21,95 +23,92 @@ export default function Home() {
     }));
   }, [revenue]);
 
-  const paybackMonths = Math.max(6, Math.floor(600000 / revenue));
+  // animated KPIs
+  const animatedRevenue = useCountUp(revenue);
+  const payback = Math.max(6, Math.floor(600000 / revenue));
+  const animatedPayback = useCountUp(payback);
 
   const investorReturn =
-    revenue > 120000 ? "2.2x" : revenue > 70000 ? "1.8x" : "1.5x";
+    revenue > 120000 ? 2.2 : revenue > 70000 ? 1.8 : 1.5;
+
+  const animatedReturn = useCountUp(investorReturn * 10) / 10;
 
   const risk =
     revenue > 120000 ? "Low" : revenue > 70000 ? "Medium" : "High";
 
   return (
-    <main className="min-h-screen bg-[#dbeafe] text-gray-900">
-      <div className="max-w-7xl mx-auto px-6 py-8">
-{/* HERO HEADER */}
-<div className="bg-gradient-to-r from-sky-100 via-cyan-50 to-blue-100 border border-blue-200 rounded-3xl p-8 shadow-lg mb-8">
-  <h1 className="text-4xl font-bold text-slate-800 mb-2">
-    Revenue-Based Financing Simulator
-  </h1>
+    <main className="min-h-screen bg-[#eef6ff] text-gray-900">
 
-  <p className="text-blue-700 font-medium text-lg">
-    Infocreon Internship Project
-  </p>
+      {/* PITCH HEADER */}
+      <div className="max-w-7xl mx-auto px-6 pt-8">
 
-  <p className="text-slate-600 mt-3 max-w-3xl leading-relaxed">
-    Explore revenue-based financing scenarios, investor returns,
-    payback periods, ownership retention, and downside risk
-    through an interactive capital formation simulation.
-  </p>
+        <div className="bg-gradient-to-r from-white to-blue-50 border border-blue-100 rounded-2xl p-6 shadow-sm">
 
-  <div className="flex flex-wrap gap-3 mt-5">
-    <span className="px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-sm font-medium">
-      Capital Formation
-    </span>
+          <div className="flex justify-between items-start">
 
-    <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-sm font-medium">
-      Revenue Simulation
-    </span>
+            <div>
+              <h1 className="text-3xl font-bold text-slate-900">
+                Revenue-Based Financing Simulator
+              </h1>
 
-    <span className="px-3 py-1 rounded-full bg-violet-100 text-violet-700 text-sm font-medium">
-      Investor Analytics
-    </span>
-  </div>
-</div>
-
-        {/* KPI CARDS */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
-
-          <div className="bg-[#eff6ff] border border-blue-200 rounded-2xl shadow-md p-5 hover:shadow-xl hover:-translate-y-1 transition-all">
-            <div className="text-sm text-gray-500 mb-1">
-              Monthly Revenue
+              <p className="text-gray-600 mt-1">
+                Infocreon Internship • VC Pitch Mode
+              </p>
             </div>
 
-            <div className="text-3xl font-bold text-blue-700">
-              ${revenue.toLocaleString()}
+            <div className="text-right">
+              <div className="text-xs text-gray-500">SYSTEM STATUS</div>
+              <div className="text-green-600 font-semibold animate-pulse">
+                LIVE SIMULATION
+              </div>
+            </div>
+
+          </div>
+
+          {/* QUICK INSIGHT STRIP */}
+          <div className="mt-4 flex flex-wrap gap-2">
+            <span className="px-3 py-1 bg-blue-100 text-blue-700 text-xs rounded-full">
+              Capital Formation Engine
+            </span>
+
+            <span className="px-3 py-1 bg-green-100 text-green-700 text-xs rounded-full">
+              Revenue-Based Financing
+            </span>
+
+            <span className="px-3 py-1 bg-purple-100 text-purple-700 text-xs rounded-full">
+              Investor Simulation Layer
+            </span>
+          </div>
+
+        </div>
+
+        {/* KPI STRIP */}
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-6">
+
+          <div className="bg-white p-4 rounded-xl border border-blue-100 shadow-sm">
+            <div className="text-sm text-gray-500">Revenue</div>
+            <div className="text-2xl font-bold text-blue-700">
+              ${animatedRevenue.toLocaleString()}
             </div>
           </div>
 
-          <div className="bg-[#eff6ff] border border-blue-200 rounded-2xl shadow-md p-5 hover:shadow-xl hover:-translate-y-1 transition-all">
-            <div className="text-sm text-gray-500 mb-1">
-              Payback Period
-            </div>
-
-            <div className="text-3xl font-bold text-gray-900">
-              {paybackMonths} Mo
+          <div className="bg-white p-4 rounded-xl border border-blue-100 shadow-sm">
+            <div className="text-sm text-gray-500">Payback Period</div>
+            <div className="text-2xl font-bold">
+              {animatedPayback} mo
             </div>
           </div>
 
-          <div className="bg-[#eff6ff] border border-blue-200 rounded-2xl shadow-md p-5 hover:shadow-xl hover:-translate-y-1 transition-all">
-            <div className="text-sm text-gray-500 mb-1">
-              Investor Return
-            </div>
-
-            <div className="text-3xl font-bold text-green-600">
-              {investorReturn}
+          <div className="bg-white p-4 rounded-xl border border-blue-100 shadow-sm">
+            <div className="text-sm text-gray-500">Investor Return</div>
+            <div className="text-2xl font-bold text-green-600">
+              {animatedReturn.toFixed(1)}x
             </div>
           </div>
 
-          <div className="bg-[#eff6ff] border border-blue-200 rounded-2xl shadow-md p-5 hover:shadow-xl hover:-translate-y-1 transition-all">
-            <div className="text-sm text-gray-500 mb-1">
-              Risk Level
-            </div>
-
-            <div
-              className={`text-3xl font-bold ${
-                risk === "Low"
-                  ? "text-green-600"
-                  : risk === "Medium"
-                  ? "text-amber-600"
-                  : "text-red-600"
-              }`}
-            >
+          <div className="bg-white p-4 rounded-xl border border-blue-100 shadow-sm">
+            <div className="text-sm text-gray-500">Risk Score</div>
+            <div className="text-2xl font-bold text-amber-600">
               {risk}
             </div>
           </div>
@@ -117,82 +116,72 @@ export default function Home() {
         </div>
 
         {/* MAIN GRID */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
 
-          {/* LEFT SECTION */}
+          {/* LEFT (DEMO FLOW) */}
           <div className="lg:col-span-8 space-y-6">
 
-            {/* Revenue Slider */}
-            <div className="bg-[#eff6ff] border border-blue-200 rounded-2xl shadow-md p-6 hover:shadow-xl transition">
-              <div className="flex justify-between items-center mb-4">
-                <h2 className="text-lg font-semibold">
-                  📈 Monthly Revenue
-                </h2>
-
-                <span className="text-blue-700 font-bold text-xl">
-                  ${revenue.toLocaleString()}
-                </span>
-              </div>
-
-              <RevenueSlider
-                value={revenue}
-                onChange={setRevenue}
-              />
+            {/* CONTROL INPUT */}
+            <div className="bg-white rounded-xl border border-blue-100 shadow-sm p-5">
+              <RevenueSlider value={revenue} onChange={setRevenue} />
             </div>
 
-            {/* Chart */}
-            <div className="bg-[#eff6ff] border border-blue-200 rounded-2xl shadow-md p-6 hover:shadow-xl transition">
-
-              <div className="flex items-center justify-between mb-4">
-                <h2 className="text-lg font-semibold">
-                  📊 Payback Curve
-                </h2>
-
-                <div className="text-sm text-gray-600">
-                  Growth Projection (12 Months)
-                </div>
+            {/* CORE CHART */}
+            <div className="bg-white rounded-xl border border-blue-100 shadow-sm p-5">
+              <div className="flex justify-between mb-3">
+                <h2 className="font-semibold">Payback Curve</h2>
+                <span className="text-xs text-gray-500">
+                  12-month projection
+                </span>
               </div>
 
               <PaybackChart data={chartData} />
             </div>
 
-            {/* Stress + Equity */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* ANALYTICS BLOCK */}
+            <div className="grid md:grid-cols-2 gap-6">
 
-              <div className="bg-[#eff6ff] border border-blue-200 rounded-2xl shadow-md p-5 hover:shadow-xl transition">
+              <div className="bg-white rounded-xl border border-blue-100 shadow-sm p-5">
                 <StressTest revenue={revenue} />
               </div>
 
-              <div className="bg-[#eff6ff] border border-blue-200 rounded-2xl shadow-md p-5 hover:shadow-xl transition">
+              <div className="bg-white rounded-xl border border-blue-100 shadow-sm p-5">
                 <EquityComparison revenue={revenue} />
               </div>
 
             </div>
 
-            {/* Export */}
-            <div className="bg-[#eff6ff] border border-blue-200 rounded-2xl shadow-md p-5 hover:shadow-xl transition">
+            {/* EXPORT */}
+            <div className="bg-white rounded-xl border border-blue-100 shadow-sm p-5">
               <ExportPanel revenue={revenue} />
             </div>
 
           </div>
 
-          {/* RIGHT SECTION */}
+          {/* RIGHT (VC INSIGHT PANEL) */}
           <div className="lg:col-span-4 space-y-6">
 
-            <div className="bg-[#eff6ff] border border-blue-300 rounded-2xl shadow-md p-5 hover:shadow-xl transition">
-              <h2 className="text-blue-700 font-semibold mb-4">
-                🤖 AI Intelligence Stream
-              </h2>
-
+            <div className="bg-white rounded-xl border border-blue-100 shadow-sm p-5">
               <Sidebar revenue={revenue} />
             </div>
 
-            <div className="bg-[#eff6ff] border border-blue-200 rounded-2xl shadow-md p-5 hover:shadow-xl transition">
+            <div className="bg-white rounded-xl border border-blue-100 shadow-sm p-5">
               <WhyThisMatters />
             </div>
 
-            <div className="bg-[#eff6ff] border border-blue-200 rounded-2xl shadow-md p-5 hover:shadow-xl transition">
+            <div className="bg-white rounded-xl border border-blue-100 shadow-sm p-5">
               <WhoControlsRail />
+            </div>
+
+            {/* VC FOOTER INSIGHT */}
+            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-100 rounded-xl p-4">
+              <div className="text-xs text-gray-500 mb-1">
+                VC INSIGHT
+              </div>
+
+              <div className="text-sm font-medium text-gray-800">
+                Revenue-based financing reduces dilution risk while maintaining scalable repayment alignment.
+              </div>
             </div>
 
           </div>

@@ -10,19 +10,36 @@ export default function StressTest({ revenue }: Props) {
   const crisis = revenue * 0.5;
 
   return (
-    <div className="space-y-3">
-      <h2 className="text-lg font-semibold">
+    <div className="space-y-4">
+      <h2 className="font-semibold text-gray-800">
         Downside Stress Cases
       </h2>
 
-      <div className="text-sm space-y-2">
-        <div>Base: <span className="text-white">${base.toLocaleString()}</span></div>
-        <div>Slowdown (-20%): <span className="text-yellow-300">${slowdown.toLocaleString()}</span></div>
-        <div>Crisis (-50%): <span className="text-red-300">${crisis.toLocaleString()}</span></div>
+      <div className="space-y-2 text-sm">
+        <div className="flex justify-between">
+          <span className="text-gray-600">Base</span>
+          <span className="font-medium text-gray-900">
+            ${base.toLocaleString()}
+          </span>
+        </div>
+
+        <div className="flex justify-between">
+          <span className="text-gray-600">Slowdown (-20%)</span>
+          <span className="font-medium text-amber-600">
+            ${slowdown.toLocaleString()}
+          </span>
+        </div>
+
+        <div className="flex justify-between">
+          <span className="text-gray-600">Crisis (-50%)</span>
+          <span className="font-medium text-red-600">
+            ${crisis.toLocaleString()}
+          </span>
+        </div>
       </div>
 
-      <p className="text-xs text-white/60">
-        Stress model simulates revenue shock scenarios affecting repayment ability and risk exposure.
+      <p className="text-xs text-gray-500 leading-relaxed">
+        Simulates revenue shocks to evaluate repayment risk and financing stability.
       </p>
     </div>
   );

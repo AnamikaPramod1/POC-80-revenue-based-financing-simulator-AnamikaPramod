@@ -13,21 +13,21 @@ import {
 export default function PaybackChart({ data }: any) {
   return (
     <div className="h-[320px] w-full">
-      <ResponsiveContainer width="99%" height={320}>
+      <ResponsiveContainer width="100%" height="100%">
         <LineChart data={data}>
 
-          <CartesianGrid strokeDasharray="3 3" opacity={0.15} />
+          <CartesianGrid strokeDasharray="3 3" opacity={0.12} />
 
-          <XAxis dataKey="month" stroke="#08162a" />
+          <XAxis dataKey="month" stroke="#334155" />
 
-          <YAxis stroke="#94a3b8" />
+          <YAxis stroke="#64748b" />
 
           <Tooltip
             contentStyle={{
-              backgroundColor: "#06132d",
-              border: "1px solid rgba(255, 255, 255, 0.05)",
+              backgroundColor: "#ffffff",
+              border: "1px solid #e2e8f0",
               borderRadius: "10px",
-              color: "#fff",
+              color: "#0f172a",
             }}
           />
 
@@ -37,7 +37,7 @@ export default function PaybackChart({ data }: any) {
             stroke="#1e40af"
             strokeWidth={3}
             dot={false}
-            isAnimationActive={true}
+            activeDot={{ r: 5 }}
           />
 
         </LineChart>
