@@ -23,7 +23,6 @@ export default function Home() {
     }));
   }, [revenue]);
 
-  // animated KPIs
   const animatedRevenue = useCountUp(revenue);
   const payback = Math.max(6, Math.floor(600000 / revenue));
   const animatedPayback = useCountUp(payback);
@@ -39,51 +38,50 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-[#eef6ff] text-gray-900">
 
-      {/* PITCH HEADER */}
-      <div className="max-w-7xl mx-auto px-6 pt-8">
+      <div className="max-w-7xl mx-auto px-6 py-8 space-y-6">
 
-        <div className="bg-gradient-to-r from-white to-blue-50 border border-blue-100 rounded-2xl p-6 shadow-sm">
+        {/* HEADER */}
+        <div className="relative bg-white border border-blue-100 rounded-2xl p-6 shadow-sm">
 
-          <div className="flex justify-between items-start">
+          {/* DIGITAL SIGNATURE ICON */}
+          <div className="absolute top-4 right-4">
+            <div className="relative group cursor-pointer">
 
-            <div>
-              <h1 className="text-3xl font-bold text-slate-900">
-                Revenue-Based Financing Simulator
-              </h1>
-
-              <p className="text-gray-600 mt-1">
-                Infocreon Internship • VC Pitch Mode
-              </p>
-            </div>
-
-            <div className="text-right">
-              <div className="text-xs text-gray-500">SYSTEM STATUS</div>
-              <div className="text-green-600 font-semibold animate-pulse">
-                LIVE SIMULATION
+              {/* ICON */}
+              <div className="w-8 h-8 flex items-center justify-center rounded-full bg-blue-100 border border-blue-200 text-blue-700 font-bold shadow-sm hover:bg-blue-200 transition">
+                i
               </div>
+
+              {/* TOOLTIP */}
+              <div className="absolute right-0 mt-2 w-64 opacity-0 group-hover:opacity-100 transition bg-white border border-gray-200 rounded-lg shadow-lg p-3 text-xs text-gray-700 z-50">
+                <div className="font-semibold text-gray-900 mb-1">
+                  Digital Signature
+                </div>
+
+                <div className="text-gray-600 leading-relaxed">
+                  Built by <span className="font-medium">Anamika Pramod</span><br />
+                  Infocreon Internship Project<br />
+                  Revenue-Based Financing Simulator<br />
+                  © 2026 All rights reserved
+                </div>
+              </div>
+
             </div>
-
           </div>
 
-          {/* QUICK INSIGHT STRIP */}
-          <div className="mt-4 flex flex-wrap gap-2">
-            <span className="px-3 py-1 bg-blue-100 text-blue-700 text-xs rounded-full">
-              Capital Formation Engine
-            </span>
+          {/* HEADER CONTENT */}
+          <h1 className="text-3xl font-bold text-slate-900">
+            Revenue-Based Financing Simulator
+          </h1>
 
-            <span className="px-3 py-1 bg-green-100 text-green-700 text-xs rounded-full">
-              Revenue-Based Financing
-            </span>
-
-            <span className="px-3 py-1 bg-purple-100 text-purple-700 text-xs rounded-full">
-              Investor Simulation Layer
-            </span>
-          </div>
+          <p className="text-gray-600 mt-1">
+            Infocreon Internship • VC Pitch Mode
+          </p>
 
         </div>
 
         {/* KPI STRIP */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-6">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
 
           <div className="bg-white p-4 rounded-xl border border-blue-100 shadow-sm">
             <div className="text-sm text-gray-500">Revenue</div>
@@ -116,29 +114,20 @@ export default function Home() {
         </div>
 
         {/* MAIN GRID */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-          {/* LEFT (DEMO FLOW) */}
+          {/* LEFT */}
           <div className="lg:col-span-8 space-y-6">
 
-            {/* CONTROL INPUT */}
             <div className="bg-white rounded-xl border border-blue-100 shadow-sm p-5">
               <RevenueSlider value={revenue} onChange={setRevenue} />
             </div>
 
-            {/* CORE CHART */}
             <div className="bg-white rounded-xl border border-blue-100 shadow-sm p-5">
-              <div className="flex justify-between mb-3">
-                <h2 className="font-semibold">Payback Curve</h2>
-                <span className="text-xs text-gray-500">
-                  12-month projection
-                </span>
-              </div>
-
+              <h2 className="font-semibold mb-3">Payback Curve</h2>
               <PaybackChart data={chartData} />
             </div>
 
-            {/* ANALYTICS BLOCK */}
             <div className="grid md:grid-cols-2 gap-6">
 
               <div className="bg-white rounded-xl border border-blue-100 shadow-sm p-5">
@@ -151,14 +140,13 @@ export default function Home() {
 
             </div>
 
-            {/* EXPORT */}
             <div className="bg-white rounded-xl border border-blue-100 shadow-sm p-5">
               <ExportPanel revenue={revenue} />
             </div>
 
           </div>
 
-          {/* RIGHT (VC INSIGHT PANEL) */}
+          {/* RIGHT */}
           <div className="lg:col-span-4 space-y-6">
 
             <div className="bg-white rounded-xl border border-blue-100 shadow-sm p-5">
@@ -171,17 +159,6 @@ export default function Home() {
 
             <div className="bg-white rounded-xl border border-blue-100 shadow-sm p-5">
               <WhoControlsRail />
-            </div>
-
-            {/* VC FOOTER INSIGHT */}
-            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-100 rounded-xl p-4">
-              <div className="text-xs text-gray-500 mb-1">
-                VC INSIGHT
-              </div>
-
-              <div className="text-sm font-medium text-gray-800">
-                Revenue-based financing reduces dilution risk while maintaining scalable repayment alignment.
-              </div>
             </div>
 
           </div>
