@@ -18,14 +18,14 @@ export default function PaybackChart({ data }: any) {
 
           <CartesianGrid strokeDasharray="3 3" opacity={0.15} />
 
-          <XAxis dataKey="month" stroke="#94a3b8" />
+          <XAxis dataKey="month" stroke="#08162a" />
 
           <YAxis stroke="#94a3b8" />
 
           <Tooltip
             contentStyle={{
-              backgroundColor: "#0b1220",
-              border: "1px solid rgba(255,255,255,0.1)",
+              backgroundColor: "#06132d",
+              border: "1px solid rgba(255, 255, 255, 0.05)",
               borderRadius: "10px",
               color: "#fff",
             }}
@@ -34,7 +34,7 @@ export default function PaybackChart({ data }: any) {
           <Line
             type="monotone"
             dataKey="revenue"
-            stroke="#22d3ee"
+            stroke="#1e40af"
             strokeWidth={3}
             dot={false}
             isAnimationActive={true}

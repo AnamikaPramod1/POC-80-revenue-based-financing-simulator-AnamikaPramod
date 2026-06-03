@@ -15,7 +15,11 @@ export default function ExportPanel({ revenue }: Props) {
     },
   };
 
-  const downloadFile = (filename: string, content: string, type: string) => {
+  const downloadFile = (
+    filename: string,
+    content: string,
+    type: string
+  ) => {
     const blob = new Blob([content], { type });
     const url = URL.createObjectURL(blob);
 
@@ -48,24 +52,27 @@ Risk,${data.metrics.risk}
   };
 
   return (
-    <div className="space-y-3">
-      <h2 className="text-lg font-semibold">Export Plan</h2>
+    <div>
+      <h2 className="text-lg font-semibold text-gray-900 mb-3">
+        Export Plan
+      </h2>
 
-      <p className="text-sm text-white/70">
-        Download simulation outputs for reporting, analysis, or presentation.
+      <p className="text-sm text-gray-600 mb-5">
+        Download simulation outputs for reporting, analysis,
+        presentations, and investor discussions.
       </p>
 
-      <div className="flex gap-2">
+      <div className="flex gap-3">
         <button
           onClick={exportCSV}
-          className="px-3 py-1 rounded bg-white/10 hover:bg-white/20 text-sm transition"
+          className="flex-1 rounded-xl bg-blue-600 px-4 py-3 text-white font-medium hover:bg-blue-700 transition shadow-sm"
         >
           Export CSV
         </button>
 
         <button
           onClick={exportJSON}
-          className="px-3 py-1 rounded bg-white/10 hover:bg-white/20 text-sm transition"
+          className="flex-1 rounded-xl bg-emerald-600 px-4 py-3 text-white font-medium hover:bg-emerald-700 transition shadow-sm"
         >
           Export JSON
         </button>
