@@ -10,37 +10,44 @@ export default function StressTest({ revenue }: Props) {
   const crisis = revenue * 0.5;
 
   return (
-    <div className="space-y-4">
-      <h2 className="font-semibold text-gray-800">
+    <div className="space-y-4 text-white">
+
+      <h2 className="text-white font-semibold">
         Downside Stress Cases
       </h2>
 
       <div className="space-y-2 text-sm">
-        <div className="flex justify-between">
-          <span className="text-gray-600">Base</span>
-          <span className="font-medium text-gray-900">
+
+        {/* BASE (FIXED VISIBILITY) */}
+        <div className="flex justify-between items-center">
+          <span className="text-white/60">Base</span>
+          <span className="text-cyan-300 font-semibold">
             ${base.toLocaleString()}
           </span>
         </div>
 
-        <div className="flex justify-between">
-          <span className="text-gray-600">Slowdown (-20%)</span>
-          <span className="font-medium text-amber-600">
+        {/* SLOWDOWN */}
+        <div className="flex justify-between items-center">
+          <span className="text-white/60">Slowdown (-20%)</span>
+          <span className="text-yellow-300 font-semibold">
             ${slowdown.toLocaleString()}
           </span>
         </div>
 
-        <div className="flex justify-between">
-          <span className="text-gray-600">Crisis (-50%)</span>
-          <span className="font-medium text-red-600">
+        {/* CRISIS */}
+        <div className="flex justify-between items-center">
+          <span className="text-white/60">Crisis (-50%)</span>
+          <span className="text-red-300 font-semibold">
             ${crisis.toLocaleString()}
           </span>
         </div>
+
       </div>
 
-      <p className="text-xs text-gray-500 leading-relaxed">
+      <p className="text-xs text-white/50 leading-relaxed">
         Simulates revenue shocks to evaluate repayment risk and financing stability.
       </p>
+
     </div>
   );
 }

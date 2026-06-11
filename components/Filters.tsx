@@ -1,30 +1,29 @@
+"use client";
+
 type Props = {
-  industry: string;
-  setIndustry: (value: string) => void;
+  sector: string;
+  setSector: (value: string) => void;
 };
 
 export default function Filters({
-  industry,
-  setIndustry,
+  sector,
+  setSector,
 }: Props) {
   return (
-    <div className="bg-gray-900 rounded-lg p-5">
-      <h2 className="text-xl font-bold mb-4">
+    <div className="bg-white/5 border border-white/10 rounded-xl p-4">
+      <h3 className="text-white font-medium mb-3">
         Filters
-      </h2>
-
-      <label className="block mb-2 text-gray-400">
-        Industry
-      </label>
+      </h3>
 
       <select
-        value={industry}
-        onChange={(e) => setIndustry(e.target.value)}
-        className="w-full bg-black border border-gray-700 rounded p-2"
+        value={sector}
+        onChange={(e) => setSector(e.target.value)}
+        className="w-full bg-[#111827] text-white border border-white/10 rounded-lg px-3 py-2"
       >
-        <option value="SaaS">SaaS</option>
-        <option value="Ecommerce">Ecommerce</option>
-        <option value="Retail">Retail</option>
+        <option>SaaS</option>
+        <option>E-Commerce</option>
+        <option>FinTech</option>
+        <option>Healthcare</option>
       </select>
     </div>
   );

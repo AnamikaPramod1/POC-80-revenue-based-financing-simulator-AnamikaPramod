@@ -23,12 +23,12 @@ export default function PaybackChart({ data }: any) {
           <YAxis stroke="#64748b" />
 
           <Tooltip
-            contentStyle={{
-              backgroundColor: "#ffffff",
-              border: "1px solid #e2e8f0",
-              borderRadius: "10px",
-              color: "#0f172a",
-            }}
+          contentStyle={{
+          backgroundColor: "#06132d",
+          border: "1px solid rgba(255, 255, 255, 0.05)",
+          borderRadius: "10px",
+          color: "#fff",
+          }}
           />
 
           <Line
