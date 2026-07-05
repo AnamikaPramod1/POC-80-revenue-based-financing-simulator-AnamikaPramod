@@ -1,5 +1,6 @@
 export async function getSimulation(revenue: number) {
-  const res = await fetch("http://127.0.0.1:8000/simulate", {
+  const backend = process.env.NEXT_PUBLIC_BACKEND_URL || "http://127.0.0.1:8000";
+  const res = await fetch(`${backend}/simulate`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

@@ -12,8 +12,8 @@ import {
 
 export default function PaybackChart({ data }: any) {
   return (
-    <div className="h-[320px] w-full">
-      <ResponsiveContainer width="100%" height="100%">
+    <div className="h-[320px] w-full" style={{ minWidth: 0, minHeight: 0 }}>
+      <ResponsiveContainer width="100%" height={320}>
         <LineChart data={data}>
 
           <CartesianGrid strokeDasharray="3 3" opacity={0.12} />

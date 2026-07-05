@@ -10,9 +10,9 @@ const wsRef = useRef<WebSocket | null>(null);
 const timeoutRef = useRef<any>(null);
 
 useEffect(() => {
-const ws = new WebSocket(
-"ws://127.0.0.1:8000/ws/simulate"
-);
+const backend = (process.env.NEXT_PUBLIC_BACKEND_URL || "http://127.0.0.1:8000");
+const wsUrl = `${backend.replace(/^http/, "ws")}/ws/simulate`;
+const ws = new WebSocket(wsUrl);
 
 
 wsRef.current = ws;

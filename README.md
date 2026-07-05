@@ -48,7 +48,6 @@ Interactive revenue slider that drives the entire simulation model.
 
 ### 📉 Payback Curve
 Real-time repayment visualization based on revenue performance.
-
 ### ⚖️ RBF vs Equity Engine
 Compares:
 - Ownership dilution
@@ -63,6 +62,7 @@ Simulates:
 ### 🧠 Intelligence Layer
 Explains:
 - Who controls capital flow
+If you see an error like `ModuleNotFoundError: No module named 'httpx'`, run `pip install -r backend/requirements.txt` again inside the backend virtual environment.
 - Risk interpretation
 - Investor insights
 
@@ -156,3 +156,46 @@ Fintech Simulation System Engineer
 ```bash
 npm install
 npm run dev
+```
+
+---
+
+**Backend (Python)**
+
+Add a local Python backend for the streaming simulation engine.
+
+1. Create a virtual environment and install requirements:
+
+```bash
+python -m venv .venv
+.
+# Windows PowerShell
+.\.venv\Scripts\Activate.ps1
+pip install -r backend/requirements.txt
+```
+
+2. Copy `.env.example` to `.env` and fill in any provider keys if needed.
+
+3. Run the backend (development):
+
+```bash
+uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+The frontend reads `NEXT_PUBLIC_BACKEND_URL` from the environment — see `.env.example`.
+
+Note: module import errors like "No module named 'backend'" occur when running the above command from inside the `backend` directory. Use one of the following depending on your current working directory:
+
+- From the project root (recommended):
+
+```bash
+uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+- From inside the `backend` directory:
+
+```bash
+uvicorn main:app --reload --host 127.0.0.1 --port 8000
+```
+
+Either approach will start the same ASGI app.
